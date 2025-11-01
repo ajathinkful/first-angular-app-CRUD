@@ -1,0 +1,34 @@
+<section style="max-width: 900px; margin: 2rem auto;">
+  <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h1 style="margin:0;">Employees</h1>
+    <a routerLink="/employees/new">Add Employee</a>
+  </header>
+
+  <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Name</th>
+        <th style="text-align:left;">Role</th>
+        <th style="text-align:left;">Email</th>
+        <th style="text-align:left;">Start Date</th>
+        <th style="text-align:left;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of employees">
+        <td>{{ e.name }}</td>
+        <td>{{ e.role }}</td>
+        <td>{{ e.email }}</td>
+        <td>{{ e.startDate }}</td>
+        <td>
+          <!-- edit/delete will come later -->
+          <button type="button" disabled>Edit</button>
+          <button type="button" (click)="delete(e)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="employees.length === 0">
+        <td colspan="5">No employees yet.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,48 @@
+<section style="max-width: 720px; margin: 2rem auto; padding: 1rem;">
+  <h1 style="margin-bottom: 1rem;">Add Employee</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <!-- Name -->
+    <div style="margin-bottom: 0.75rem;">
+      <label for="name">Name</label><br />
+      <input id="name" type="text" formControlName="name" />
+      <div *ngIf="f.name.touched && f.name.invalid" style="color:crimson;">
+        <small *ngIf="f.name.errors?.['required']">Name is required.</small>
+        <small *ngIf="f.name.errors?.['minlength']">Name must be at least 2 characters.</small>
+      </div>
+    </div>
+
+    <!-- Role -->
+    <div style="margin-bottom: 0.75rem;">
+      <label for="role">Role</label><br />
+      <input id="role" type="text" formControlName="role" />
+      <div *ngIf="f.role.touched && f.role.invalid" style="color:crimson;">
+        <small *ngIf="f.role.errors?.['required']">Role is required.</small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div style="margin-bottom: 0.75rem;">
+      <label for="email">Email</label><br />
+      <input id="email" type="email" formControlName="email" />
+      <div *ngIf="f.email.touched && f.email.invalid" style="color:crimson;">
+        <small *ngIf="f.email.errors?.['required']">Email is required.</small>
+        <small *ngIf="f.email.errors?.['email']">Enter a valid email.</small>
+      </div>
+    </div>
+
+    <!-- Start Date -->
+    <div style="margin-bottom: 0.75rem;">
+      <label for="startDate">Start Date</label><br />
+      <input id="startDate" type="date" formControlName="startDate" />
+      <div *ngIf="f.startDate.touched && f.startDate.invalid" style="color:crimson;">
+        <small *ngIf="f.startDate.errors?.['required']">Start date is required.</small>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:0.5rem; align-items:center; margin-top: 1rem;">
+      <button type="submit" [disabled]="form.invalid">Save</button>
+      <a routerLink="/employees">Cancel</a>
+    </div>
+  </form>
+</section>
