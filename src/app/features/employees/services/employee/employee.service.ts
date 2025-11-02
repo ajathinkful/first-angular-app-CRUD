@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 export type Employee = {
   id: string;
@@ -15,6 +15,9 @@ export class EmployeeService {
 
   private storageKey = 'employees';
 
+  // ✅ Load initial employees into a signal
+  employees = signal<Employee[]>(this.loadEmployees());
+
   private loadEmployees(): Employee[] {
     const data = localStorage.getItem(this.storageKey);
     return data ? JSON.parse(data) : [];
@@ -25,18 +28,30 @@ export class EmployeeService {
   }
 
   getAll(): Employee[] {
-    return this.loadEmployees();
+    return this.employees();
   }
 
   add(employee: Employee): void {
-    const employees = this.loadEmployees();
-    employees.push(employee);
-    this.saveEmployees(employees);
+    const updated = [...this.employees(), employee];
+    this.employees.set(updated);
+    this.saveEmployees(updated);
+  }
+
+  update(updatedEmployee: Employee): void {
+    const updated = this.employees().map(e =>
+      e.id === updatedEmployee.id ? updatedEmployee : e
+    );
+    this.employees.set(updated);
+    this.saveEmployees(updated);
   }
 
   remove(id: string): void {
-  const employees = this.getAll().filter(e => e.id !== id);
-  this.saveEmployees(employees);
+    const updated = this.employees().filter(e => e.id !== id);
+    this.employees.set(updated);
+    this.saveEmployees(updated);
   }
 
+  getById(id: string): Employee | null {
+    return this.employees().find(e => e.id === id) || null;
+  }
 }

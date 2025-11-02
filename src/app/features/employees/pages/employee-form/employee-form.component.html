@@ -1,5 +1,5 @@
 <section style="max-width: 720px; margin: 2rem auto; padding: 1rem;">
-  <h1 style="margin-bottom: 1rem;">Add Employee</h1>
+  <h1 style="margin-bottom: 1rem;">{{ isEdit ? 'Edit Employee' : 'Add Employee' }}</h1>
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <!-- Name -->

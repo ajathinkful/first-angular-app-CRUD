@@ -15,18 +15,19 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let e of employees">
+      <tr *ngFor="let e of employees()">
         <td>{{ e.name }}</td>
         <td>{{ e.role }}</td>
         <td>{{ e.email }}</td>
         <td>{{ e.startDate }}</td>
         <td>
           <!-- edit/delete will come later -->
-          <button type="button" disabled>Edit</button>
+          <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
+          
           <button type="button" (click)="delete(e)">Delete</button>
         </td>
       </tr>
-      <tr *ngIf="employees.length === 0">
+      <tr *ngIf="employees().length === 0">
         <td colspan="5">No employees yet.</td>
       </tr>
     </tbody>
